@@ -1,3 +1,5 @@
+#![cfg(target_os = "linux")]
+
 use ansible_password_agent::backend::LinuxBackend;
 
 #[test]
