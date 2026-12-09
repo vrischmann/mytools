@@ -128,3 +128,37 @@ humanize 1234567   # 1.18MiB
 See [humanize/README.md](humanize/README.md) for more details.
 
 
+
+### ansible-password-agent
+
+Install it on each machine that runs Ansible.
+
+```sh
+cargo install --locked --path ansible-password-agent
+```
+
+On macOS, register the per-user service from your graphical login session:
+
+```sh
+ansible-password-agent install-launch-agent
+```
+
+This writes and validates the plist in `~/Library/LaunchAgents` and registers
+it for this login. You can run the command again while the cache is active.
+If the plist changes, the running service picks up the new configuration
+at your next login. Passwords stay in memory until expiry, clearing or
+logout.
+
+On Linux the cache uses the kernel session keyring. Run the preparatory
+command and your Ansible client in the same login session.
+
+`ansible-password-agent arm` fetches both passwords from 1Password and opens
+an eight-hour window. Use `arm --seconds 3600` for one hour.
+`ansible-password-agent status` reports expiry without displaying credentials.
+`ansible-password-agent clear` ends the prepared window early. Reads and
+status checks leave the deadline fixed.
+
+The Ansible password helpers use `--cache-only --type vault` or
+`--cache-only --type become` for remote sessions. Missing or expired
+credentials cause these calls to fail immediately. Invoking the helper
+without `--cache-only` allows interactive 1Password access.
