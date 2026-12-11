@@ -160,7 +160,7 @@ fn get_commits(
 
         // Filter by author email
         let author = commit.author();
-        if author.email() != Some(author_email) {
+        if author.email().ok() != Some(author_email) {
             continue;
         }
 
@@ -180,7 +180,7 @@ fn get_commits(
         let sha = oid.to_string();
         let short_sha = if sha.len() >= 7 { &sha[..7] } else { &sha };
 
-        let message = commit.summary().unwrap_or("").to_string();
+        let message = commit.summary().ok().flatten().unwrap_or("").to_string();
 
         commits.push(Commit {
             repo: repo_name.clone(),
