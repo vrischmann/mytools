@@ -23,6 +23,7 @@ cargo-install-all:
     @cargo install --path git-journal
     @cargo install --path hf-cache
     @cargo install --path humanize
+    @cargo install --path ansible-password-agent
 
 # Install Go project
 go-install-all:
@@ -38,4 +39,5 @@ list-modules:
     @echo "  - git-journal"
     @echo "  - hf-cache"
     @echo "  - humanize"
+    @echo "  - ansible-password-agent"
 
